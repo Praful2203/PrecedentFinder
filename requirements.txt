@@ -1,0 +1,7 @@
+streamlit
+pandas
+fastembed
+chromadb
+groq
+python-dotenv
+pytest

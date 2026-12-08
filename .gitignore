@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local Vector DB
+chroma_db/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# FastEmbed model cache (downloaded on startup)
+data/fastembed_cache/

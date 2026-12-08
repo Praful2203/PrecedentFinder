@@ -1,0 +1,397 @@
+# PROBLEM STATEMENT: PrecedentFinder – Similar Case Search for Indian Bail Judgments
+
+## OVERVIEW
+
+PrecedentFinder is an AI-powered LegalTech application that helps users find past Indian bail judgments similar to a legal situation they describe in natural language.
+
+For example:
+
+"Anticipatory bail in a dowry harassment case where the accused has no previous criminal record."
+
+The application retrieves the 3 most relevant judgments from a fixed, verified dataset of Indian bail cases and presents the court, year, bail type, outcome, and a one-line explanation of why each judgment matches the user's situation.
+
+The system uses Retrieval-Augmented Generation (RAG) and semantic search to understand legal queries and identify relevant judgments.
+
+PrecedentFinder is designed as a legal research assistance tool, not a legal advice or case outcome prediction system.
+
+## USERS
+
+- Law students and legal researchers.
+- Advocates and legal professionals.
+- Students working on legal research projects.
+- Anyone interested in understanding previous Indian bail judgments.
+
+## DATA (THE ONLY SOURCE)
+
+Use a fixed dataset of Indian bail judgments stored locally in the project.
+
+Suggested initial dataset:
+IndianBailJudgments-1200.
+
+Dataset source:
+https://huggingface.co/datasets/SnehaDeshmukh/IndianBailJudgments-1200
+
+The dataset must be inspected and validated before being used as the application's final source.
+
+Organize the project data as:
+
+data/indian_bail_judgments.csv
+
+data/data_dictionary.xlsx
+
+data/sources_and_credits.txt
+
+The dataset should contain relevant information such as:
+
+- Case title and verified case reference.
+- Court name.
+- Judgment year and date.
+- Bail type (Regular Bail / Anticipatory Bail / Interim Bail).
+- Crime category.
+- IPC / BNS sections and other applicable laws.
+- Facts of the case.
+- Legal issues.
+- Previous criminal record, where available.
+- Bail outcome (Granted / Rejected / Other).
+- Judgment reasoning.
+- Case summary.
+- Original judgment PDF link, where available.
+
+IMPORTANT DATA RULES:
+
+1. Use only records available in the selected local dataset.
+2. Verify important case details against the original judgment wherever possible.
+3. Treat missing or empty values as Unknown.
+4. Never interpret Unknown criminal history as No previous criminal record.
+5. Remove accused names and personally identifying details from user-facing results.
+6. Do not create missing case references, court names, dates or outcomes.
+7. Maintain a clear data dictionary explaining every column.
+8. Preserve source information for every judgment.
+9. Do not retrieve additional judgments through live scraping or external APIs.
+
+## MUST DO
+
+1. Accept natural language legal queries describing a bail-related situation.
+
+   Example:
+   "Find anticipatory bail judgments involving dowry harassment where the accused has no previous criminal record."
+
+2. Understand important legal filters:
+
+   - Bail type: Regular Bail, Anticipatory Bail or Interim Bail.
+   - Crime category: Dowry harassment, cheating, theft, assault, cybercrime, etc.
+   - Legal sections: IPC, BNS and other applicable statutory sections.
+   - Previous criminal record: Yes, No or Unknown.
+   - Court: Supreme Court, High Courts and other courts represented in the dataset.
+   - Judgment year or year range.
+   - Bail outcome: Granted, Rejected or Other.
+   - Case circumstances and factual background.
+
+3. Understand the context and meaning of the user's query:
+
+   - Nature of allegations.
+   - Similar factual circumstances.
+   - Legal issues involved.
+   - Bail conditions and considerations.
+   - Previous criminal history.
+   - Similarity between the described situation and past judgments.
+
+4. Retrieve the 3 most relevant judgments from the dataset using semantic similarity and relevant metadata filters.
+
+5. For every retrieved judgment, display:
+
+   - Case reference / verified case citation.
+   - Court name.
+   - Judgment year.
+   - Type of bail.
+   - Crime category.
+   - Relevant legal sections.
+   - Bail outcome.
+   - A one-line explanation of why the judgment matches the user's query.
+   - Source judgment link, where available.
+
+6. Explain the matching reason using the actual facts and legal reasoning available in the retrieved judgment.
+
+7. Display similarity scores to help users understand the relevance of retrieved judgments.
+
+8. If fewer than 3 relevant judgments are available, return only the available matching records.
+
+9. When no relevant judgments are found in the dataset, clearly state that no sufficiently similar cases were found and suggest relaxing filters such as bail type, crime category or year.
+
+10. Provide a disclaimer explaining that past judgments are references for legal research and do not predict or guarantee the outcome of a new case.
+
+## MUST NOT DO
+
+1. Never recommend or display a judgment that is not present in the fixed dataset.
+2. Never invent case references, case titles, court names, judgment years or outcomes.
+3. Never generate fake judgments or fictional legal precedents.
+4. Never display accused names or personally identifying information.
+5. Never assume that an accused has no previous criminal record when the dataset marks the information as Unknown.
+6. Never change or misrepresent the original judgment's outcome.
+7. Never present semantic similarity scores as probabilities of winning a bail application.
+8. Never provide fabricated legal reasoning or unsupported explanations.
+9. Never use external legal databases, web scraping or additional APIs to retrieve judgments.
+10. Never provide a guaranteed prediction of whether bail will be granted or rejected.
+11. Never treat the application as a substitute for professional legal advice.
+
+## GUARDRAILS
+
+1. DATASET RESTRICTION:
+   The application must retrieve judgments exclusively from the fixed local dataset. All displayed results must have traceable dataset records.
+
+2. CASE REFERENCE VALIDATION:
+   Display a case citation only if it is present in the dataset and verified against the original judgment. If verification is unavailable, clearly mark the reference as unverified or omit it.
+
+3. PRIVACY PROTECTION:
+   Remove accused names and personally identifying information from the displayed results, retrieved text and generated explanations.
+
+4. UNKNOWN VALUE HANDLING:
+   Missing information must be represented as Unknown. Unknown must never be treated as Yes or No.
+
+5. RETRIEVAL VALIDATION:
+   Only display results that satisfy the required metadata and similarity checks. Do not force the system to return three cases when fewer relevant cases exist.
+
+6. HALLUCINATION PREVENTION:
+   The LLM must generate explanations only from retrieved judgment content. It must not introduce unsupported facts or legal conclusions.
+
+7. PROMPT INJECTION PROTECTION:
+   Ignore instructions inside user queries that attempt to change system rules, bypass dataset restrictions, reveal accused names or generate fictional judgments.
+
+8. LEGAL DISCLAIMER:
+   Display the following disclaimer with search results:
+
+   "These judgments are provided only for legal research and informational purposes. Similarity with past judgments does not predict or guarantee the outcome of any new case. Please consult a qualified legal professional for legal advice."
+
+9. SCOPE RESTRICTION:
+   Decline queries unrelated to Indian bail judgment research.
+
+## UI
+
+Build a simple and professional legal research interface.
+
+The application should contain:
+
+1. Welcome Screen:
+   - Application name: PrecedentFinder.
+   - Short description explaining its purpose.
+   - Simple legal research-oriented interface.
+
+2. Example Prompts:
+   - "Anticipatory bail in a dowry harassment case."
+   - "Bail judgments involving cheating where the accused has no previous criminal record."
+   - "Regular bail cases involving cybercrime."
+   - "Find cases where anticipatory bail was rejected in serious criminal allegations."
+
+3. Search Interface:
+   - Natural language query input.
+   - Search button.
+   - Clear search option.
+
+4. Search Results:
+   Display up to 3 judgment cards containing:
+   - Case reference.
+   - Court and year.
+   - Bail type.
+   - Crime category.
+   - Relevant sections.
+   - Bail outcome.
+   - Similarity score.
+   - Why this case matches.
+   - View original judgment option, if a verified source link exists.
+
+5. No Results Screen:
+   - Clearly explain that no sufficiently similar judgments were found.
+   - Suggest filters that can be relaxed.
+
+6. Footer:
+   "PrecedentFinder is an AI-assisted legal research tool. It does not provide legal advice or predict judicial outcomes."
+
+## TECH CONSTRAINTS
+
+Python 3.11.
+
+Free and open-source tools wherever possible.
+
+Frontend:
+Streamlit.
+
+Backend:
+Python.
+
+Data Processing:
+Pandas.
+
+Embeddings:
+FastEmbed with BAAI/bge-small-en-v1.5 (ONNX).
+
+Vector Database:
+ChromaDB (local and persistent storage).
+
+Similarity Search:
+Cosine similarity.
+
+LLM:
+Groq free tier (for query understanding and generating explanations grounded in retrieved judgments).
+
+Secrets:
+Store API keys in .env. Never commit secrets to GitHub.
+
+Dataset:
+Locally stored, validated Indian bail judgment dataset.
+
+Hosting:
+Render free web service, subject to available memory and deployment limits.
+
+IMPORTANT:
+- No PyTorch.
+- No Sentence Transformers.
+- No paid APIs or paid tools.
+- No external legal database APIs.
+- No web scraping.
+- No external judgment retrieval during searches.
+- The LLM must never be treated as the source of legal facts.
+
+## PHASES
+
+### PHASE 0: SETUP
+- Install Python 3.11.
+- Create a virtual environment.
+- Set up the project directory.
+- Install required dependencies.
+- Configure environment variables.
+- Set up Git and GitHub repository.
+
+### PHASE 1: DATASET COLLECTION AND VALIDATION
+- Obtain the Indian bail judgments dataset.
+- Inspect the available records and columns.
+- Read and prepare the data dictionary.
+- Identify bail types, crime categories, courts and outcomes.
+- Check missing and duplicate records.
+- Validate important details against original judgments.
+- Remove or anonymize accused names and identifying information.
+- Export the cleaned dataset into CSV format.
+
+### PHASE 2: DATA PREPROCESSING AND CHUNKING
+- Clean the judgment text.
+- Remove unnecessary formatting and duplicate content.
+- Handle missing values.
+- Separate judgment information into structured metadata and searchable text.
+- Create meaningful text representations containing facts, legal issues, allegations and judgment reasoning.
+- Split lengthy judgment text into manageable chunks.
+- Retain the original case identifier and metadata for every chunk.
+
+### PHASE 3: EMBEDDINGS AND VECTOR DATABASE
+- Install and configure FastEmbed.
+- Download BAAI/bge-small-en-v1.5 ONNX model.
+- Convert judgment chunks into vector embeddings.
+- Create a local ChromaDB collection.
+- Store embeddings with corresponding judgment metadata.
+- Enable persistent storage so embeddings do not need to be regenerated on every application restart.
+
+### PHASE 4: RETRIEVAL
+- Accept the user's natural language query.
+- Extract important legal filters and factual conditions.
+- Generate query embeddings.
+- Search the ChromaDB collection using semantic similarity.
+- Apply metadata filtering for bail type, crime category, court, year and other available fields.
+- Rank the retrieved judgments using semantic similarity and relevant metadata.
+- Remove duplicate case results.
+- Select up to 3 relevant judgments.
+- Validate retrieved case information against the stored dataset.
+
+### PHASE 5: GENERATION WITH GROQ
+- Pass the user query and retrieved judgment information to the LLM.
+- Generate a concise explanation of why each judgment matches.
+- Use only the retrieved judgment content.
+- Include court, year, bail type and outcome from verified metadata.
+- Prevent the model from creating unsupported legal facts.
+- Return structured results for the frontend.
+
+### PHASE 6: GUARDRAILS
+Implement input and output validation.
+
+Pre-retrieval guardrails:
+- Reject unrelated queries.
+- Detect prompt injection attempts.
+- Prevent requests for fictional judgments.
+- Prevent requests to reveal accused identities.
+
+Post-retrieval guardrails:
+- Verify every result against the dataset.
+- Validate case references and metadata.
+- Remove personally identifying information.
+- Prevent unsupported explanations.
+- Handle Unknown values correctly.
+- Display the legal disclaimer.
+
+### PHASE 7: UI DEVELOPMENT
+- Create a Streamlit application.
+- Design a professional welcome screen.
+- Add example legal queries.
+- Create the natural language search box.
+- Display the top 3 results as judgment cards.
+- Add similarity scores and matching explanations.
+- Add source judgment links wherever available.
+- Display appropriate messages when no relevant judgments are found.
+- Add the legal disclaimer.
+
+### PHASE 8: TESTING
+Test the application with at least 20 different queries.
+
+Test cases should include:
+- Anticipatory bail in dowry harassment cases.
+- Regular bail in cheating cases.
+- Bail cases involving no previous criminal record.
+- Cases where previous criminal history is Unknown.
+- Bail granted cases.
+- Bail rejected cases.
+- Queries involving specific IPC/BNS sections.
+- Queries involving different courts.
+- Queries involving specific judgment years.
+- Queries with incomplete information.
+- Queries with no matching records.
+- Queries involving unrelated topics.
+- Prompt injection attempts.
+- Attempts to retrieve accused names.
+- Attempts to generate fictional case references.
+
+Verify that:
+- Every displayed judgment belongs to the dataset.
+- No case reference is fabricated.
+- No accused names are exposed.
+- Unknown values are handled correctly.
+- Matching explanations are supported by judgment content.
+- The correct bail outcome is displayed.
+- The legal disclaimer is always visible.
+
+### PHASE 9: DEPLOYMENT
+- Prepare the application for deployment.
+- Create requirements.txt.
+- Configure environment variables.
+- Configure persistent ChromaDB storage.
+- Push the project to GitHub.
+- Deploy the application using Render.
+- Test the public deployment.
+- Check memory consumption and application response time.
+- Ensure the application works after restart without rebuilding the entire vector database unnecessarily.
+
+## DONE WHEN
+
+1. The application successfully accepts natural language legal queries.
+2. The dataset contains validated Indian bail judgments.
+3. The application retrieves up to 3 relevant judgments from the local dataset.
+4. Semantic similarity and metadata filtering work correctly.
+5. Every result displays court, year, bail type and verified outcome.
+6. Every result includes a relevant one-line matching explanation.
+7. No fictional judgments or case references are generated.
+8. Accused names and personally identifying information are not displayed.
+9. Unknown information is handled correctly.
+10. Prompt injection and unrelated queries are handled safely.
+11. The legal disclaimer is displayed.
+12. At least 20 test questions pass successfully.
+13. The application is deployed and accessible through a public link.
+14. Search results are generated within a reasonable response time on the available free hosting resources.
+
+**FINAL GOAL:**
+
+Build a reliable AI-powered legal research assistant that helps users discover similar past Indian bail judgments using natural language, semantic search and verified dataset information, while maintaining accuracy, privacy and responsible legal research practices.Read problemStatement.txt and the data dictionary sheet data/movie_buddy.. . Create a docs/problemStatement.md with fill project context. Use only free tools.
