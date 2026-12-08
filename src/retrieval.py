@@ -7,11 +7,21 @@ import chromadb
 import pandas as pd
 from fastembed import TextEmbedding
 
-CHROMA_DIR = os.path.join("data", "chroma")
+def _resolve_path(rel_path: str) -> str:
+    """Resolve path case-insensitively for Linux/Render (Data/ vs data/)."""
+    if os.path.exists(rel_path):
+        return rel_path
+    alt = rel_path.replace("data/", "Data/").replace("data\\", "Data\\")
+    if os.path.exists(alt):
+        return alt
+    return rel_path
+
+
+CHROMA_DIR = _resolve_path(os.path.join("data", "chroma"))
 COLLECTION_NAME = "bail_judgments"
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 FASTEMBED_CACHE = os.path.join("data", "fastembed_cache")
-CLEANED_CSV = os.path.join("data", "processed", "indian_bail_judgments_cleaned.csv")
+CLEANED_CSV = _resolve_path(os.path.join("data", "processed", "indian_bail_judgments_cleaned.csv"))
 
 
 def extract_filters(query: str) -> dict[str, Any]:
