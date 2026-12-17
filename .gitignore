@@ -23,3 +23,11 @@ Thumbs.db
 
 # FastEmbed model cache (downloaded on startup)
 data/fastembed_cache/
+
+# Local backups, logs and archives
+backup_before_3d/
+UI/_backup_*/
+.venv_broken_*/
+*.log
+*.zip
+

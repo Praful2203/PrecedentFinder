@@ -48,26 +48,24 @@ def generate_explanations(query: str, hits: list[dict[str, Any]]) -> str:
     if not api_key:
         return "[GROQ_API_KEY not set] Unable to generate LLM explanations; showing verified dataset metadata only."
 
-    client = Groq(api_key=api_key)
+    from src import llm  # model fallback when the primary Groq model is rate-limited
+
     user_msg = (
         f"User Query: {query}\n\n"
         f"{format_context(hits)}\n\n"
         "Provide a one-line grounded explanation for each retrieved judgment (numbered [1], [2], [3])."
     )
-
-    try:
-        resp = client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_msg},
-            ],
-            temperature=TEMPERATURE,
-            max_tokens=MAX_TOKENS,
-        )
-        return resp.choices[0].message.content.strip()
-    except Exception as exc:
-        return f"[Groq API error: {type(exc).__name__}] Showing verified dataset metadata only."
+    text = llm.complete(
+        [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+        max_tokens=MAX_TOKENS,
+        temperature=TEMPERATURE,
+    )
+    if text:
+        return text
+    return f"[Groq API error: {llm.last_error or 'unavailable'}] Showing verified dataset metadata only."
 
 
 if __name__ == "__main__":

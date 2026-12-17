@@ -8,12 +8,28 @@
     <meta name="description"
         content="An editorial preview of an AI-assisted Indian bail judgment research interface." />
     <title>PrecedentFinder — Indian Bail Judgment Research</title>
+    <!-- typography: Cormorant Garamond (headings) + Roboto Condensed (text), self-hosted with Google Fonts as fallback -->
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=court14" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
         rel="stylesheet" />
     <style>
+
+    :root{color-scheme:dark;--ink:#080a0e;--ivory:#f2ecdf;--gold:#d3ae74;--muted:rgba(242,236,223,.58);--hairline:rgba(242,236,223,.18);font-family:'Roboto Condensed','Arial Narrow',sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}body{margin:0;background:var(--ink);color:var(--ivory);overflow-x:hidden}.reveal-header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:29px 5.15vw;transition:opacity .45s ease}.wordmark{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.18em;font-weight:700}.wordmark-light{font-weight:400;color:rgba(242,236,223,.61);margin-left:3px}.wordmark-symbol{height:19px;width:18px;display:flex;align-items:flex-end;gap:2px}.wordmark-symbol i{display:block;width:4px;border:1px solid var(--gold);height:13px;transform:skewY(-28deg);opacity:.83}.wordmark-symbol i:nth-child(2){height:18px}.wordmark-symbol i:nth-child(3){height:10px}.header-link{font-size:9px;letter-spacing:.19em;color:rgba(242,236,223,.76)}.header-link span{color:var(--gold);margin-left:9px;font-size:14px}.story{height:400vh;position:relative}.story-stage{height:100svh;min-height:560px;width:100%;position:sticky;top:0;overflow:hidden;background:#090a0c;isolation:isolate}.stage-backdrop,.story-video,.stage-shade,.film-grain{position:absolute;inset:0;width:100%;height:100%}.stage-backdrop{background:radial-gradient(ellipse at 51% 48%,#4e4438 0%,#191712 48%,#080a0e 100%);filter:blur(25px);transform:scale(1.08)}.story-video{z-index:1;object-fit:cover;object-position:center 47%;opacity:0;transition:opacity .7s ease}.story-video.is-ready{opacity:1}.stage-shade{z-index:2;background:linear-gradient(90deg,rgba(6,8,11,.76) 0%,rgba(6,8,11,.51) 30%,rgba(6,8,11,.11) 72%,rgba(6,8,11,.17) 100%),linear-gradient(0deg,rgba(7,8,10,.66) 0%,transparent 25%,transparent 78%,rgba(7,8,10,.37) 100%);pointer-events:none}.film-grain{z-index:3;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}.intro-mark{z-index:4;position:absolute;top:25.5%;left:9.2%;width:46px;height:46px;border:1px solid rgba(211,174,116,.43);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:12px;transition:opacity .55s ease,transform .55s ease}.intro-mark:after{content:'';position:absolute;inset:-6px;border:1px solid rgba(211,174,116,.12);border-radius:50%}.intro-mark i{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;right:-2px;top:2px;box-shadow:0 0 13px var(--gold)}.story-copy{position:absolute;z-index:5;left:9.2%;top:36%;width:min(570px,48vw);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.copy-kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:9px;font-weight:600;letter-spacing:.23em}.kicker-line{width:27px;height:1px;background:var(--gold);opacity:.8}.copy-index{color:rgba(242,236,223,.58)}.copy-title,.final-card h2,.afterword h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.035em}.copy-title{font-size:clamp(47px,6.4vw,91px);line-height:1.03;margin:27px 0 18px;max-width:660px;text-wrap:balance}.copy-title em,.final-card h2 em,.afterword h2 em{font-weight:400;color:var(--gold)}.copy-description{max-width:355px;font-size:13px;line-height:1.85;color:rgba(242,236,223,.72);letter-spacing:.015em}.story-copy.is-hidden{opacity:0;transform:translateY(15px);pointer-events:none}.intro-mark.is-hidden{opacity:0;transform:scale(.85)}.final-card{position:absolute;z-index:6;right:9.2%;top:24%;width:min(400px,32vw);padding:27px 30px 25px;background:rgba(12,14,17,.74);border:1px solid rgba(221,198,156,.23);box-shadow:0 25px 100px #0008;backdrop-filter:blur(16px);opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}.final-card.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}.final-card-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:21px;border-bottom:1px solid var(--hairline)}.mini-mark{height:24px;width:24px;display:grid;place-items:center;border:1px solid rgba(211,174,116,.56);border-radius:50%;font-family:'Playfair Display',serif;color:var(--gold);font-size:9px}.live-indicator{font-size:8px;letter-spacing:.17em;color:rgba(242,236,223,.58)}.live-indicator i,.gold-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-right:7px;box-shadow:0 0 12px #d3ae7480}.final-eyebrow{margin:27px 0 13px;font-size:8px;letter-spacing:.2em;color:var(--gold)}.final-card h2{font-size:clamp(38px,4.2vw,56px);line-height:1.07;margin:0 0 17px}.final-description{font-size:11px;line-height:1.85;color:rgba(242,236,223,.66);max-width:300px}.final-chips{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 27px}.final-chips span{padding:8px 10px;border:1px solid rgba(242,236,223,.17);font-size:8px;color:rgba(242,236,223,.69)}.final-link{font-size:8px;letter-spacing:.19em;color:var(--gold);display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:1px solid var(--hairline)}.final-link span{font-size:15px}.story-progress{position:absolute;z-index:7;left:9.2%;bottom:8.4%;width:min(230px,25vw)}.progress-meta{display:flex;justify-content:space-between;font-size:9px;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:rgba(242,236,223,.6);margin-bottom:9px}.progress-track{height:1px;background:rgba(242,236,223,.28);position:relative}.progress-fill{height:1px;background:var(--gold);width:0;box-shadow:0 0 9px #d3ae74a0}.progress-caption{display:block;margin-top:10px;font-size:7px;letter-spacing:.21em;color:rgba(242,236,223,.42)}.scroll-prompt{position:absolute;z-index:7;left:50%;bottom:8%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:8px;letter-spacing:.18em;color:rgba(242,236,223,.7);transition:opacity .4s}.scroll-mouse{height:20px;width:13px;border:1px solid rgba(242,236,223,.5);border-radius:9px;display:grid;place-items:start center;padding-top:3px}.scroll-mouse i{height:4px;width:1px;background:var(--gold);animation:scrollDot 1.4s infinite}.prompt-arrow{color:var(--gold);font-size:13px;margin-left:4px}.scroll-prompt.is-hidden{opacity:0}.sound-note{position:absolute;z-index:7;right:5.2%;bottom:8.7%;font-size:7px;letter-spacing:.15em;color:rgba(242,236,223,.39)}.sound-lines{color:var(--gold);font-size:10px;margin-right:6px;letter-spacing:1px}.afterword{background:#0b0d10;position:relative;z-index:8;padding:112px 9.2% 31px}.afterword-inner{max-width:1180px;margin:auto}.section-overline{font-size:8px;letter-spacing:.23em;color:rgba(242,236,223,.57)}.afterword-main{display:flex;align-items:end;justify-content:space-between;gap:40px;margin:31px 0 74px}.afterword h2{font-size:clamp(36px,5.1vw,66px);line-height:1.11;margin:0;letter-spacing:-.04em}.afterword-main>p{max-width:260px;font-size:11px;line-height:1.9;color:var(--muted);margin:0 2% 7px 0}.feature-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}.feature-row article{padding:27px 24px 32px 0}.feature-row article+article{border-left:1px solid var(--hairline);padding-left:25px}.feature-no{font-size:8px;letter-spacing:.18em;color:var(--gold)}.feature-row h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;margin:22px 0 8px}.feature-row p{font-size:10px;line-height:1.7;color:var(--muted);max-width:210px}.page-footer{display:flex;align-items:center;justify-content:space-between;padding-top:37px}.page-footer>span,.back-top{font-size:7px;letter-spacing:.16em;color:rgba(242,236,223,.42)}.footer-mark{font-size:8px}.back-top{color:var(--gold)}@keyframes scrollDot{0%{transform:translateY(0);opacity:1}75%{transform:translateY(7px);opacity:.2}100%{transform:translateY(0);opacity:0}}
+    @media(max-width:700px){.reveal-header{padding:22px 6vw}.wordmark{font-size:8px;gap:9px}.header-link{font-size:8px}.story{height:350vh}.story-stage{min-height:500px}.story-video{object-fit:contain;object-position:center 47%;background:#0a0a0b}.stage-shade{background:linear-gradient(90deg,rgba(6,8,11,.72),rgba(6,8,11,.19)),linear-gradient(0deg,rgba(7,8,10,.77),transparent 37%,rgba(7,8,10,.33))}.intro-mark{top:22%;left:7%;width:39px;height:39px;font-size:10px}.story-copy{left:7%;top:33%;width:84vw}.copy-title{font-size:clamp(49px,12.4vw,72px);margin-top:22px}.copy-description{font-size:11px;max-width:265px}.final-card{right:6%;left:6%;top:auto;bottom:19%;width:auto;padding:22px 21px}.final-card h2{font-size:43px}.final-description{font-size:10px}.final-eyebrow{margin-top:20px}.final-chips{margin:17px 0 20px}.story-progress{left:7%;bottom:7%;width:31vw}.progress-caption{font-size:6px}.scroll-prompt{bottom:7%;font-size:7px;white-space:nowrap;gap:7px}.sound-note{right:6%;bottom:7.6%;font-size:6px}.afterword{padding:80px 7% 25px}.afterword-main{display:block;margin:25px 0 45px}.afterword h2{font-size:clamp(36px,9vw,50px)}.afterword-main>p{margin:20px 0 0;max-width:290px}.feature-row{grid-template-columns:1fr}.feature-row article{padding:20px 0 22px}.feature-row article+article{border-left:0;border-top:1px solid var(--hairline);padding-left:0}.feature-row h3{margin:13px 0 5px}.page-footer{gap:14px;flex-wrap:wrap}.page-footer>span{display:none}.footer-mark{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  
+    #main-site{opacity:1;visibility:visible}
+    #main-site.is-revealed{opacity:1;visibility:visible;transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),visibility 0s}
+    .transition-flash{position:fixed;inset:0;z-index:99999;background:#fff;opacity:0;pointer-events:none;visibility:hidden}
+    .transition-flash.is-active{visibility:visible;animation:pfWhiteFlash 1.25s cubic-bezier(.22,.75,.25,1) forwards}
+    @keyframes pfWhiteFlash{0%{opacity:0}22%{opacity:1}48%{opacity:1}100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){#main-site{transition:none}.transition-flash.is-active{animation-duration:.2s}}
+
+</style>
+<style>
         :root {
             color-scheme: light;
             --paper: #E7DCCB;
@@ -30,7 +46,7 @@
             --red: #9A4D4B;
             --red-bg: #F2E2DD;
             --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-            --sans: "DM Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+            --sans: "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
             font-family: var(--sans);
             color: var(--ink);
             background: var(--paper);
@@ -223,13 +239,36 @@
         }
 
         .header-nav a {
+            position: relative;
             color: var(--muted);
             text-decoration: none;
             font-size: 13px;
+            padding: 6px 2px;
+            transition: color 0.28s ease;
         }
 
-        .header-nav a:hover {
-            color: var(--bordeaux);
+        .header-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: #5B1428;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s ease;
+        }
+
+        .header-nav a:hover,
+        .header-nav a:focus-visible {
+            color: #5B1428;
+            outline: none;
+        }
+
+        .header-nav a:hover::after,
+        .header-nav a:focus-visible::after {
+            transform: scaleX(1);
         }
 
         .header-nav button {
@@ -239,6 +278,64 @@
             padding: 8px 13px;
             font-size: 13px;
             cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-nav button:hover,
+        .header-nav button:focus-visible {
+            background-color: #5B1428;
+            color: #f6efe2;
+            border-color: #5B1428;
+            outline: none;
+        }
+
+        .disclaimer-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(16, 12, 10, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .disclaimer-modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .disclaimer-modal {
+            background: var(--card, #f7f0e3);
+            color: var(--ink, #1e1815);
+            border: 1px solid var(--border, #d8cbb8);
+            max-width: 520px;
+            width: 100%;
+            padding: 28px 30px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .disclaimer-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            border: 1px solid var(--border, #d8cbb8);
+            background: transparent;
+            color: var(--ink, #1e1815);
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .disclaimer-modal-close:hover,
+        .disclaimer-modal-close:focus-visible {
+            background-color: #5B1428;
+            color: #f6efe2;
+            border-color: #5B1428;
+            outline: none;
         }
 
         .header-note,
@@ -300,8 +397,8 @@
         }
 
         .intro h1 {
-            font: 600 clamp(56px, 6.5vw, 82px)/.91 var(--serif);
-            letter-spacing: -2px;
+            font: 500 clamp(56px, 6.5vw, 82px)/.91 var(--serif);
+            letter-spacing: -1px;
             margin: 25px 0 21px;
             max-width: 850px;
         }
@@ -424,11 +521,11 @@
             align-items: center;
             gap: 14px;
             border: 1px solid transparent;
-            border-radius: 2px;
+            border-radius: 4px;
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+            transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.18s ease;
         }
 
         .button:active,
@@ -437,29 +534,31 @@
         }
 
         .button-primary {
-            color: #fffaf2;
-            background: var(--bordeaux);
+            color: #FFF8EE;
+            background: #743D4D;
+            border-color: #743D4D;
         }
 
-        .button-primary:hover {
-            background: #5E2D3A;
-        }
-
-        .button-primary span {
-            font-size: 15px;
-            font-weight: 400;
+        .button-primary:hover,
+        .button-primary:focus-visible {
+            background: #5B2C39;
+            border-color: #5B2C39;
+            color: #FFF8EE;
+            outline: none;
         }
 
         .button-secondary {
-            background: var(--surface);
-            border-color: var(--border);
-            color: var(--ink);
+            background: transparent;
+            border-color: #743D4D;
+            color: #743D4D;
         }
 
-        .button-secondary:hover {
-            background: var(--rose);
-            border-color: #CFB8B0;
-            color: var(--bordeaux);
+        .button-secondary:hover,
+        .button-secondary:focus-visible {
+            background: #5B2C39;
+            border-color: #5B2C39;
+            color: #FFF8EE;
+            outline: none;
         }
 
         .search-note {
@@ -820,34 +919,159 @@
         }
 
         .site-footer {
-            border-top: 1px solid rgba(116, 59, 73, .2);
-            margin-top: 28px;
-            min-height: 75px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            background-color: #5B1428;
+            color: #F3E8D8;
+            margin-top: 64px;
+            padding: 72px 48px 36px;
+        }
+
+        /* Scale up main-site typography (excluding #page-title) */
+        #main-site .intro-copy { font-size: 16px; line-height: 1.7; }
+        #main-site .eyebrow, #main-site .field-label, #main-site .query-label, #main-site .sample-marker { font-size: 11px; }
+        #main-site .search-title { font-size: 32px; }
+        #main-site .search-intro { font-size: 15px; }
+        #main-site .query-input, #main-site textarea { font-size: 15px; }
+        #main-site .search-note, #main-site .char-count { font-size: 13px; }
+        #main-site .prompt-chip { font-size: 13px; padding: 8px 14px; }
+        #main-site .button { font-size: 14px; min-height: 42px; padding: 0 20px; }
+        #main-site .card-title { font-size: 24px; }
+        #main-site .card-summary, #main-site .card-meta, #main-site .result-card p { font-size: 14px; line-height: 1.65; }
+        #main-site .disclaimer, #main-site .disclaimer p { font-size: 14px; line-height: 1.65; }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .footer-brand-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-logo-wrap {
+            display: inline-flex;
             align-items: center;
-            gap: 22px;
-        }
-
-        .footer-brand {
             text-decoration: none;
-            font: 500 17px var(--serif);
-            color: var(--bordeaux);
-            white-space: nowrap;
+            width: fit-content;
         }
 
-        .site-footer p {
-            color: var(--muted);
-            font-size: 9px;
+        .footer-logo-wrap img {
+            height: 96px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1) sepia(0.15) saturate(0.7);
+        }
+
+        .footer-brand-name {
+            font: 600 28px var(--serif);
+            color: #F3E8D8;
+            letter-spacing: -0.01em;
+            margin-top: 4px;
+        }
+
+        .footer-tagline {
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: rgba(243, 232, 216, 0.78);
+        }
+
+        .footer-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(243, 232, 216, 0.85);
+            margin: 4px 0 0;
+            max-width: 340px;
+        }
+
+        .footer-col-title {
+            font: 600 13px var(--serif);
+            color: #F3E8D8;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin: 0 0 18px;
+        }
+
+        .footer-links {
+            list-style: none;
             margin: 0;
-            line-height: 1.55;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .footer-edition {
-            color: var(--muted);
-            font-size: 7px;
-            letter-spacing: 1px;
-            white-space: nowrap;
+        .footer-links a,
+        .footer-links button {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            font-size: 15px;
+            color: rgba(243, 232, 216, 0.8);
+            text-decoration: none;
+            cursor: pointer;
+            text-align: left;
+            transition: color 0.28s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus-visible,
+        .footer-links button:hover,
+        .footer-links button:focus-visible {
+            color: #FFFFFF;
+            outline: none;
+        }
+
+        .footer-disclaimer {
+            max-width: 1200px;
+            margin: 48px auto 0;
+            padding-top: 28px;
+            border-top: 1px solid rgba(243, 232, 216, 0.2);
+            font-size: 13px;
+            line-height: 1.75;
+            color: rgba(243, 232, 216, 0.78);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 24px auto 0;
+            padding-top: 22px;
+            border-top: 1px solid rgba(243, 232, 216, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(243, 232, 216, 0.72);
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+            .footer-brand-block {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .site-footer {
+                padding: 48px 24px 28px;
+            }
         }
 
         .transparent-note {
@@ -969,7 +1193,7 @@
             }
 
             .intro h1 {
-                letter-spacing: -1.8px;
+                letter-spacing: -1px;
             }
 
             .search-panel {
@@ -1143,10 +1367,297 @@
                 animation-duration: .01ms !important;
             }
         }
-    </style>
+
+        /* ---- Research modes, agent trace and comparative analysis ---- */
+        .mode-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+        .mode-option { text-align: left; border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 12px 14px; border-radius: 8px; cursor: pointer; font-family: var(--sans); transition: border-color .18s ease, background .18s ease; }
+        .mode-option b { display: block; font: 600 18px/1.2 var(--serif); color: var(--bordeaux); margin-bottom: 3px; }
+        .mode-option span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+        .mode-option:hover { border-color: var(--bronze); }
+        .mode-option.is-active { border-color: var(--bordeaux); background: var(--rose); box-shadow: inset 3px 0 0 var(--bordeaux); }
+        .results-message { margin: 0 0 13px; padding: 11px 14px; background: #F6EBD9; border: 1px solid #E5CFA9; color: #6E5530; font-size: 13px; line-height: 1.55; }
+        .unmet-note { margin: 10px 0 0 11px; font-size: 12px; color: #8A6A3A; }
+        .agent-panel { margin-top: 13px; border: 1px solid var(--border); background: var(--card); border-radius: 10px; }
+        .agent-panel summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+        .agent-panel summary::-webkit-details-marker { display: none; }
+        .agent-panel summary::after { content: "+"; margin-left: auto; color: var(--bronze); font: 400 22px/1 var(--serif); }
+        .agent-panel[open] summary::after { content: "–"; }
+        .agent-title { font: 600 18px/1.2 var(--serif); color: var(--bordeaux); }
+        .agent-stat { font-size: 12px; color: var(--muted); }
+        .agent-stat b { color: var(--ink); }
+        .agent-steps { list-style: none; margin: 0; padding: 0 18px 16px; display: grid; gap: 10px; }
+        .agent-step { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+        .step-no { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--card); background: var(--bronze); }
+        .agent-step.is-sufficient .step-no { background: var(--green); }
+        .step-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+        .step-head strong { font-size: 14px; color: var(--ink); }
+        .verdict { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; color: var(--red); }
+        .verdict.ok { color: var(--green); }
+        .step-why { margin: 4px 0 6px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+        .step-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+        .step-meta span { font-size: 11px; padding: 3px 7px; border-radius: 4px; background: var(--surface); color: var(--ink); }
+        .step-query { margin-top: 6px; font-size: 12px; color: var(--muted); white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--surface); padding: 7px 9px; border-radius: 4px; }
+        .step-issues { margin: 6px 0 0; font-size: 12px; color: var(--red); }
+
+        .compare-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+        .compare-col h3 { display: flex; align-items: center; gap: 10px; font: 600 22px/1.2 var(--serif); margin: 0 0 10px; }
+        .compare-col.granted h3 { color: var(--green); }
+        .compare-col.rejected h3 { color: var(--red); }
+        .compare-col h3 small { font: 500 12px var(--sans); color: var(--muted); }
+        .mini-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; position: relative; }
+        .compare-col.granted .mini-card { border-left: 3px solid var(--green); }
+        .compare-col.rejected .mini-card { border-left: 3px solid var(--red); }
+        .mini-top { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--muted); }
+        .case-label { font-weight: 700; color: var(--card); padding: 2px 7px; border-radius: 4px; margin-right: 6px; }
+        .granted .case-label, .case-label.g { background: var(--green); }
+        .rejected .case-label, .case-label.r { background: var(--red); }
+        .mini-card h4 { font: 600 18px/1.2 var(--serif); margin: 7px 0 4px; color: var(--ink); }
+        .mini-meta { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+        .factor-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
+        .factor-chip { font-size: 11px; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+        .mini-reason { font-size: 13px; line-height: 1.55; margin: 0; color: var(--ink); }
+        .mini-reason b { display: block; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 3px; }
+        .analysis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+        .analysis-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+        .analysis-box.wide { grid-column: 1 / -1; }
+        .analysis-box h4 { margin: 0 0 8px; font: 600 19px/1.2 var(--serif); color: var(--bordeaux); }
+        .analysis-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+        .analysis-box li, .analysis-box p { font-size: 13px; line-height: 1.6; color: var(--ink); margin: 0; }
+        .analysis-box.granted-box h4 { color: var(--green); }
+        .analysis-box.rejected-box h4 { color: var(--red); }
+        .analysis-source { font-size: 11px; color: var(--muted); margin-top: 6px; }
+        .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.45; }
+        .compare-table th { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); border-top: 0; }
+        .compare-table td { color: var(--ink); }
+        .compare-table td:first-child { font-weight: 600; }
+        #query-display, #compare-query-display { color: var(--ink); }
+        .rel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+        .rel.similar { color: var(--green); } .rel.different { color: var(--red); } .rel.unknown { color: var(--muted); }
+        .tick { font-weight: 700; }
+        .tick.g { color: var(--green); } .tick.r { color: var(--red); }
+        .compare-note { margin-top: 12px; font-size: 12px; color: var(--muted); font-style: italic; }
+        .loading-line { padding: 22px; text-align: center; color: var(--muted); font-size: 14px; background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+        @media (max-width: 760px) {
+            .mode-toggle, .compare-columns, .analysis-grid { grid-template-columns: 1fr; }
+            .compare-table { font-size: 12px; }
+        }
+
+        /* ---- AI Virtual Courtroom ---- */
+        .courtroom-section { padding-top: 67px; }
+        .court-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+        .court-form textarea { width: 100%; min-height: 130px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font: 400 15px/1.6 var(--sans); color: var(--ink); background: #FFFBF5; }
+        .court-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+        .court-hint { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.55; }
+        .court-agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+        .court-agents div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface); font-size: 12px; color: var(--muted); line-height: 1.45; }
+        .court-agents b { display: block; font: 600 16px/1.2 var(--serif); color: var(--bordeaux); margin-bottom: 3px; }
+        .facts-panel { margin-top: 16px; }
+        .fact-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .fact-chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); }
+        .fact-chip.confirmed { border-color: #BCD2BF; background: var(--green-bg); color: var(--green); }
+        .fact-chip.contradicted { border-color: #E7CECA; background: var(--red-bg); color: var(--red); }
+        .fact-chip.conflicting { border-color: #E5CFA9; background: #F6EBD9; color: #6E5530; }
+        .court-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+        .court-col h3 { font: 600 24px/1.2 var(--serif); margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; }
+        .court-col.defence h3 { color: var(--green); }
+        .court-col.prosecution h3 { color: var(--red); }
+        .court-col h3 small { font: 500 12px var(--sans); color: var(--muted); }
+        .court-col h4.sub { font: 600 17px/1.2 var(--serif); color: var(--bordeaux); margin: 18px 0 8px; }
+        .arg-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+        .court-col.defence .arg-card { border-left: 3px solid var(--green); }
+        .court-col.prosecution .arg-card { border-left: 3px solid var(--red); }
+        .arg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .arg-head h4 { margin: 0; font: 600 18px/1.25 var(--serif); color: var(--ink); }
+        .status-badge { flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+        .status-direct { background: var(--green-bg); color: var(--green); border: 1px solid #BCD2BF; }
+        .status-partial { background: #F6EBD9; color: #6E5530; border: 1px solid #E5CFA9; }
+        .status-unsupported { background: var(--red-bg); color: var(--red); border: 1px solid #E7CECA; }
+        .status-insufficient { background: #ECE6DE; color: var(--muted); border: 1px solid var(--border); }
+        .basis-line { font-size: 12px; color: var(--muted); margin: 6px 0; }
+        .basis-line b { color: var(--ink); }
+        .arg-expl { font-size: 13px; line-height: 1.6; color: var(--ink); margin: 6px 0 10px; }
+        .arg-source { background: var(--surface); border-radius: 6px; padding: 10px 12px; font-size: 12px; color: var(--ink); line-height: 1.5; }
+        .arg-source .src-title { font-weight: 600; }
+        .arg-source blockquote { margin: 6px 0 4px; padding-left: 10px; border-left: 2px solid var(--bronze); font: italic 400 14px/1.5 var(--serif); color: var(--ink); }
+        .arg-source .cite { font-size: 11px; color: var(--muted); }
+        .simdiff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; }
+        .simdiff b { display: block; font-size: 10px; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+        .simdiff ul { margin: 0; padding-left: 16px; color: var(--ink); line-height: 1.5; }
+        .checks { margin-top: 8px; font-size: 12px; }
+        .checks summary { cursor: pointer; color: var(--bordeaux); font-weight: 600; }
+        .checks ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 3px; }
+        .checks li { color: var(--ink); line-height: 1.45; }
+        .checks .ok { color: var(--green); font-weight: 700; } .checks .no { color: var(--red); font-weight: 700; }
+        .checks .issues { color: var(--red); margin-top: 4px; }
+        .queries-box { font-size: 12px; margin-top: 4px; }
+        .queries-box summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+        .queries-box li { margin: 4px 0; color: var(--ink); line-height: 1.45; }
+        .not-argued { font-size: 12px; color: var(--muted); margin: 6px 0 0; padding-left: 16px; }
+        .review-panel { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--bronze); border-radius: 10px; padding: 18px 20px; }
+        .review-panel h3 { font: 600 26px/1.2 var(--serif); color: var(--bordeaux); margin: 0 0 4px; }
+        .review-role { font-size: 12px; color: var(--muted); margin: 0 0 12px; font-style: italic; }
+        .review-summary { font: 400 17px/1.6 var(--serif); color: var(--ink); margin: 0 0 14px; }
+        .status-counts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .status-counts span { font-size: 13px; padding: 6px 10px; border-radius: 6px; }
+        .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .review-grid .analysis-box ul { padding-left: 18px; }
+        @media (max-width: 860px) {
+            .court-columns, .review-grid, .court-agents, .simdiff { grid-template-columns: 1fr; }
+        }
+
+        /* ---------- 3D scroll introduction ---------- */
+        .intro3d { position: relative; z-index: 5; isolation: isolate; height: 760vh; background: #06070b; color: #f2ecdf; font-family: var(--sans); }
+        .i3-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+        #i3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .i3-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(3,4,7,.75) 100%), linear-gradient(90deg, rgba(4,5,9,.72) 0%, rgba(4,5,9,.25) 38%, transparent 60%); }
+        .i3-top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 26px 5vw; }
+        .i3-wordmark { font: 600 22px/1 var(--serif); letter-spacing: .5px; color: #f2ecdf; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .i3-wordmark i { width: 9px; height: 9px; border-radius: 50%; background: #f0c879; box-shadow: 0 0 16px #f0c879; }
+        .i3-wordmark span { color: #f0c879; }
+        .i3-skip { background: rgba(242,236,223,.06); color: #f2ecdf; border: 1px solid rgba(242,236,223,.25); padding: 9px 16px; border-radius: 999px; font: 600 11px var(--sans); letter-spacing: .16em; cursor: pointer; backdrop-filter: blur(6px); }
+        .i3-skip:hover { border-color: #f0c879; color: #f0c879; }
+        .i3-chapter { position: absolute; z-index: 4; left: 8vw; top: 50%; margin-top: -170px; width: min(560px, 84vw); opacity: 0; will-change: opacity, transform; }
+        .i3-kicker { display: flex; align-items: center; gap: 12px; color: #f0c879; font: 600 11px var(--sans); letter-spacing: .26em; }
+        .i3-kicker::before { content: ""; width: 32px; height: 1px; background: #f0c879; }
+        .i3-chapter h2 { font: 500 clamp(44px, 6.2vw, 92px)/1.0 var(--serif); letter-spacing: -1.5px; margin: 22px 0 18px; color: #f7f1e6; text-wrap: balance; }
+        .i3-chapter h2 em { color: #f0c879; font-style: italic; }
+        .i3-chapter p { font-size: 16px; line-height: 1.7; color: rgba(242,236,223,.78); max-width: 440px; margin: 0; }
+        .i3-chapter p b { color: #f7f1e6; }
+        .i3-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: 13px; color: rgba(242,236,223,.75); }
+        .i3-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+        .i3-legend .g::before { background: #46d6a0; box-shadow: 0 0 10px #46d6a0; }
+        .i3-legend .r::before { background: #ff5a7a; box-shadow: 0 0 10px #ff5a7a; }
+        .i3-legend .q::before { background: #f0c879; box-shadow: 0 0 10px #f0c879; }
+        .i3-chapter.final { left: 50%; top: 50%; margin: 0; transform: none; text-align: center; translate: -50% -50%; width: min(760px, 90vw); }
+        .i3-chapter.final h2 { font-size: clamp(56px, 8.5vw, 130px); }
+        .i3-chapter.final::before { content: ""; position: absolute; inset: -80px -120px; z-index: -1; background: radial-gradient(ellipse at center, rgba(5,4,3,.78) 0%, rgba(5,4,3,.45) 45%, transparent 72%); pointer-events: none; }
+        .i3-chapter h2, .i3-chapter p { text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+        .i3-chapter.final p { margin: 0 auto; }
+        .i3-chapter.final .i3-kicker { justify-content: center; }
+        .i3-enter { margin-top: 30px; background: #f0c879; color: #1a140c; border: 0; padding: 15px 30px; border-radius: 999px; font: 700 13px var(--sans); letter-spacing: .18em; cursor: pointer; box-shadow: 0 0 40px rgba(240,200,121,.45); }
+        .i3-enter:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(240,200,121,.7); }
+        #i3-labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+        .i3-label { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font-size: 12px; color: rgba(242,236,223,.85); padding: 7px 11px; border-radius: 8px; background: rgba(8,9,14,.62); border: 1px solid rgba(240,200,121,.35); backdrop-filter: blur(6px); margin: 12px 0 0 12px; will-change: transform, opacity; }
+        .i3-label b { display: block; font: 600 17px/1.2 var(--serif); color: #f0c879; }
+        .i3-label.query { max-width: 300px; white-space: normal; border-color: #f0c879; box-shadow: 0 0 24px rgba(240,200,121,.25); }
+        .i3-label.sim b { font-size: 20px; }
+        .i3-label.bal { text-align: center; margin: 0; translate: -50% 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+        .i3-label.bal b { font-size: 40px; letter-spacing: 0; }
+        .i3-label.bal.granted { border-color: rgba(70,214,160,.6); } .i3-label.bal.granted b { color: #46d6a0; }
+        .i3-label.bal.rejected { border-color: rgba(255,90,122,.6); } .i3-label.bal.rejected b { color: #ff5a7a; }
+        .i3-label.agent { text-align: center; translate: -50% 0; margin: 0; }
+        .i3-label.agent.a0 { border-color: rgba(70,214,160,.6); } .i3-label.agent.a0 b { color: #46d6a0; }
+        .i3-label.agent.a1 { border-color: rgba(255,90,122,.6); } .i3-label.agent.a1 b { color: #ff5a7a; }
+        .i3-progress { position: absolute; z-index: 5; right: 4vw; top: 50%; translate: 0 -50%; display: grid; gap: 14px; }
+        .i3-progress button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(242,236,223,.45); background: transparent; cursor: pointer; transition: all .3s; }
+        .i3-progress button.is-active { background: #f0c879; border-color: #f0c879; box-shadow: 0 0 14px #f0c879; transform: scale(1.3); }
+        .i3-scroll-hint { position: absolute; z-index: 5; left: 50%; bottom: 6vh; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font: 600 11px var(--sans); letter-spacing: .24em; color: rgba(242,236,223,.75); }
+        .i3-scroll-hint i { width: 1px; height: 46px; background: linear-gradient(#f0c879, transparent); animation: i3drop 1.6s ease-in-out infinite; transform-origin: top; }
+        @keyframes i3drop { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+        .i3-data-note { position: absolute; z-index: 5; left: 5vw; bottom: 4vh; font-size: 11px; letter-spacing: .08em; color: rgba(242,236,223,.45); max-width: 360px; line-height: 1.5; }
+        #i3-fade { position: absolute; inset: 0; z-index: 6; background: #E7DCCB; opacity: 0; pointer-events: none; }
+        .intro3d.no-webgl .i3-chapter:first-of-type { opacity: 1; }
+        @media (max-width: 760px) {
+            .intro3d { height: 640vh; }
+            .i3-chapter { left: 6vw; top: auto; bottom: 14vh; margin-top: 0; }
+            .i3-chapter h2 { font-size: clamp(38px, 11vw, 56px); }
+            .i3-chapter p { font-size: 14px; }
+            .i3-progress, .i3-data-note { display: none; }
+            .i3-scroll-hint { bottom: 2.5vh; font-size: 9px; } .i3-scroll-hint i { height: 26px; }
+            .i3-chapter.final { top: 50%; bottom: auto; }
+            .i3-label { font-size: 10px; } .i3-label.query { max-width: 180px; } .i3-label.bal b { font-size: 26px; }
+        }
+
+        /* ---------- 3D touches on the main site ---------- */
+        .tilt-3d { transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease; will-change: transform; }
+        .tilt-3d.is-tilting { transition: transform .06s linear, box-shadow .25s ease; box-shadow: 0 22px 45px rgba(73, 53, 41, .16); }
+        .reveal-3d { opacity: 0; transform: perspective(1200px) rotateX(9deg) translateY(50px) scale(.98); transform-origin: 50% 0; transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+        .reveal-3d.is-in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .reveal-3d { opacity: 1; transform: none; transition: none; } }
+    
+        /* ---------- expo polish: sound, grain, letterbox, hero scales ---------- */
+        .i3-top-actions { display: flex; gap: 10px; align-items: center; }
+        .i3-sound { display: flex; align-items: center; gap: 9px; background: rgba(242,236,223,.06); color: #f2ecdf; border: 1px solid rgba(242,236,223,.25); padding: 9px 14px; border-radius: 999px; font: 600 11px var(--sans); letter-spacing: .16em; cursor: pointer; backdrop-filter: blur(6px); }
+        .i3-sound:hover, .i3-sound[aria-pressed="true"] { border-color: #f0c879; color: #f0c879; }
+        .i3-eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+        .i3-eq i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
+        .i3-sound[aria-pressed="true"] .i3-eq i { animation: i3eq .9s ease-in-out infinite; }
+        .i3-sound[aria-pressed="true"] .i3-eq i:nth-child(2) { animation-delay: -.3s; } .i3-sound[aria-pressed="true"] .i3-eq i:nth-child(3) { animation-delay: -.6s; } .i3-sound[aria-pressed="true"] .i3-eq i:nth-child(4) { animation-delay: -.15s; }
+        @keyframes i3eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+        .i3-grain { position: absolute; inset: -50%; z-index: 4; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: i3grain .8s steps(6) infinite; }
+        @keyframes i3grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); } }
+        .i3-bar { position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 3; pointer-events: none; transition: transform .1s linear; }
+        .i3-bar.top { top: 0; } .i3-bar.bottom { bottom: 0; }
+        .i3-chapter h2 { will-change: filter, letter-spacing; }
+        #hero-scales { position: absolute; right: 0; top: 18px; width: min(380px, 32vw); height: min(330px, 28vw); pointer-events: none; z-index: 0; }
+        main#top { position: relative; }
+        main#top > .intro { position: relative; z-index: 1; }
+        @media (max-width: 900px) { #hero-scales { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .i3-grain { animation: none; } }
+        /* typography: form controls do not inherit fonts by default */
+        button, input, textarea, select, optgroup { font-family: var(--sans); }
+        input::placeholder, textarea::placeholder { font-family: var(--sans); }
+</style>
 </head>
 
 <body>
+<section class="intro3d" id="intro3d" aria-label="Introduction: how PrecedentFinder works">
+    <div class="i3-stage">
+        <canvas id="i3-canvas" aria-hidden="true"></canvas>
+        <div class="i3-vignette" aria-hidden="true"></div>
+        <div id="i3-labels" aria-hidden="true"></div>
+        <header class="i3-top">
+            <a class="i3-wordmark" href="#main-site"><i></i>Precedent<span>Finder</span></a>
+            <div class="i3-top-actions"><button class="i3-sound" type="button" aria-pressed="false" title="Turn sound on"><span class="i3-eq"><i></i><i></i><i></i><i></i></span><span class="i3-sound-label">SOUND OFF</span></button><button class="i3-skip" type="button" data-enter>SKIP INTRO ↓</button></div>
+        </header>
+
+        <div class="i3-chapter">
+            <div class="i3-kicker">01 · THE COURT</div>
+            <h2>Where bail is <em>decided.</em></h2>
+            <p>PrecedentFinder is built on <b><span data-count="total">1,200</span> real Indian bail judgments</b>: the facts, the charges and the reasoning each court gave.</p>
+            <div class="i3-legend"><span class="g"><b data-count="granted">736</b>&nbsp;bail granted</span><span class="r"><b data-count="rejected">464</b>&nbsp;bail rejected</span></div>
+        </div>
+        <div class="i3-chapter">
+            <div class="i3-kicker">02 · THE RECORD</div>
+            <h2>Every judgment,<br><em>on the record.</em></h2>
+            <p>One case file on these shelves for every judgment in the dataset. Green spines are bail granted, red are bail rejected. Each file is stored as a 384-dimension meaning vector, so cases that reason alike stand together.</p>
+        </div>
+        <div class="i3-chapter">
+            <div class="i3-kicker">03 · THE SEARCH</div>
+            <h2>An agent that<br><em>checks its own work.</em></h2>
+            <p>Describe a situation and the search agent pulls the closest precedents off the shelf. It scores them, rewrites the query and searches again when they are not good enough.</p>
+            <div class="i3-legend"><span class="q">the real top 12 matches for a sample query</span></div>
+        </div>
+        <div class="i3-chapter">
+            <div class="i3-kicker">04 · THE COMPARISON</div>
+            <h2>Granted. Rejected.<br><em>Read side by side.</em></h2>
+            <p>Comparative analysis puts the closest granted and rejected judgments next to each other: the facts that match, the facts that differ and the reasoning that decided them.</p>
+        </div>
+        <div class="i3-chapter">
+            <div class="i3-kicker">05 · THE COURTROOM</div>
+            <h2>Both sides argue.<br><em>The record decides.</em></h2>
+            <p>A Defence Agent and a Prosecution Agent build arguments from real precedents. A Neutral Review Agent at the bench checks every citation and passage, and never predicts the outcome.</p>
+        </div>
+        <div class="i3-chapter final">
+            <div class="i3-kicker">ORDER IN COURT</div>
+            <h2>Precedent<em>Finder</em></h2>
+            <p>Find the precedent. Understand the reasoning.</p>
+            <button class="i3-enter" type="button" data-enter>ENTER ↓</button>
+        </div>
+
+        <nav class="i3-progress" aria-label="Introduction chapters">
+            <button type="button" aria-label="The court"></button><button type="button" aria-label="The record"></button><button type="button" aria-label="The search"></button><button type="button" aria-label="The comparison"></button><button type="button" aria-label="The courtroom"></button><button type="button" aria-label="Enter"></button>
+        </nav>
+        <div class="i3-scroll-hint" aria-hidden="true">SCROLL TO EXPLORE<i></i></div>
+        <p class="i3-data-note">Every case file, count and match in this intro comes from the real dataset.</p>
+        <div class="i3-grain" aria-hidden="true"></div>
+        <div class="i3-bar top" aria-hidden="true"></div><div class="i3-bar bottom" aria-hidden="true"></div>
+        <div id="i3-fade" aria-hidden="true"></div>
+    </div>
+</section>
+
+    <div id="main-site">
     <div class="justice-bg-layer" aria-hidden="true">
         <img src="/justice-bg.jpg" alt="" />
     </div>
@@ -1155,7 +1666,7 @@
             <a class="brand" href="#top" aria-label="PrecedentFinder — Indian Bail Research" style="display:inline-flex;align-items:center;text-decoration:none;">
                 <img src="/logo.png" alt="PrecedentFinder — Indian Bail Research" style="height: 76px; width: auto; object-fit: contain; mix-blend-mode: multiply;" />
             </a>
-            <nav class="header-nav" aria-label="Page navigation"><a href="#search">Case Search</a><a
+            <nav class="header-nav" aria-label="Page navigation"><a href="#story-teller" id="story-teller-link">Story Teller</a><a href="#search">Case Search</a><a href="#courtroom" id="courtroom-link">Virtual Courtroom</a><a
                     href="#disclaimer">Research disclaimer</a><button id="edit-button" type="button">Edit query</button>
             </nav>
         </header>
@@ -1163,7 +1674,7 @@
         <main id="top">
             <section class="intro" aria-labelledby="page-title">
                 <p class="eyebrow"><span class="eyebrow-line"></span> LEGAL RESEARCH, WITH CONTEXT</p>
-                <h1 id="page-title">Find the precedent.<br /><em>Understand the reasoning.</em></h1>
+                <h1 id="page-title" style="color:#6b1d2f">Find the precedent.<br /><em>Understand the reasoning.</em></h1>
                 <p class="intro-copy">AI-assisted semantic search across verified Indian bail judgments. Built for legal
                     research—not legal advice.</p>
             </section>
@@ -1172,9 +1683,17 @@
                 <form id="search-form">
                     <div class="section-kicker"><span>01</span><span class="eyebrow-line"></span><label for="query"
                             class="field-label">START WITH THE FACTS</label></div>
-                    <h2 class="search-title">What are you researching?</h2>
+                    <h2 class="search-title" style="color:#6b1d2f">What are you researching?</h2>
                     <p class="search-intro">Describe the situation in your own words. Specific details can help narrow
                         the query.</p>
+                    <div class="mode-toggle" role="radiogroup" aria-label="Research mode">
+                        <button type="button" class="mode-option is-active" data-mode="search" role="radio" aria-checked="true">
+                            <b>Find precedents</b><span>An agent searches, checks the quality of its results and refines the query until the matches are relevant.</span>
+                        </button>
+                        <button type="button" class="mode-option" data-mode="compare" role="radio" aria-checked="false">
+                            <b>Compare granted vs rejected</b><span>Closest judgments on each side, with factual similarities, differences and judicial reasoning.</span>
+                        </button>
+                    </div>
                     <div class="search-row">
                         <div class="input-wrap">
                             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -1187,8 +1706,7 @@
                                 aria-describedby="search-note"></textarea>
                         </div>
                         <div class="search-actions">
-                            <button class="button button-primary" type="submit">Search <span
-                                    aria-hidden="true">↗</span></button>
+                            <button class="button button-primary" type="submit" id="submit-button">Search</button>
                             <button class="button button-secondary" type="button" id="clear-button">Clear</button>
                         </div>
                     </div>
@@ -1211,6 +1729,10 @@
                         <button type="button" class="prompt-chip"
                             data-prompt="Find cases where anticipatory bail was rejected in serious criminal allegations.">Find
                             cases where anticipatory bail was rejected in serious criminal allegations.</button>
+                        <button type="button" class="prompt-chip" data-mode="compare"
+                            data-prompt="Anticipatory bail for in-laws accused of dowry harassment.">Compare: anticipatory bail for in-laws accused of dowry harassment.</button>
+                        <button type="button" class="prompt-chip" data-mode="compare"
+                            data-prompt="Regular bail where commercial quantity of ganja was recovered under the NDPS Act.">Compare: regular bail after recovery of commercial quantity ganja (NDPS).</button>
                     </div>
                 </div>
             </section>
@@ -1220,7 +1742,7 @@
                     <div>
                         <p class="eyebrow results-eyebrow"><span class="section-number">02</span><span
                                 class="eyebrow-line"></span> RESEARCH PREVIEW</p>
-                        <h2 id="results-title">Illustrative matches.</h2>
+                        <h2 id="results-title" style="color:#6b1d2f">Illustrative matches.</h2>
                     </div>
                     <p class="sample-marker"><span class="marker-icon">✳</span> ILLUSTRATIVE SAMPLE RECORDS</p>
                 </div>
@@ -1230,6 +1752,7 @@
                         criminal record</p>
                     <span class="query-arrow" aria-hidden="true">↘</span>
                 </div>
+                <p id="results-message" class="results-message" hidden></p>
                 <div id="card-list" class="card-list"></div>
                 <div id="empty-state" class="empty-state" hidden>
                     <span class="empty-glyph" aria-hidden="true">⌕</span>
@@ -1239,6 +1762,50 @@
                         <p>Try broadening your search by relaxing the bail type, crime category or year filters.</p>
                     </div>
                 </div>
+                <details id="agent-panel" class="agent-panel" hidden></details>
+            </section>
+
+            <section class="results-section compare-section" id="compare" aria-labelledby="compare-title" aria-live="polite" hidden>
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow results-eyebrow"><span class="section-number">02</span><span
+                                class="eyebrow-line"></span> COMPARATIVE CASE ANALYSIS</p>
+                        <h2 id="compare-title" style="color:#6b1d2f">Granted vs rejected.</h2>
+                    </div>
+                    <p class="sample-marker"><span class="marker-icon">✳</span> VERIFIED DATASET RECORDS</p>
+                </div>
+                <div class="query-banner">
+                    <span class="query-label">YOUR FACTS</span>
+                    <p id="compare-query-display"></p>
+                    <span class="query-arrow" aria-hidden="true">↘</span>
+                </div>
+                <div id="compare-body"></div>
+            </section>
+
+            <section class="courtroom-section" id="courtroom" aria-labelledby="courtroom-title">
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow results-eyebrow"><span class="section-number">03</span><span
+                                class="eyebrow-line"></span> AI VIRTUAL COURTROOM</p>
+                        <h2 id="courtroom-title" style="color:#6b1d2f">Hear both sides.</h2>
+                    </div>
+                    <p class="sample-marker"><span class="marker-icon">✳</span> RESEARCH EXERCISE, NOT A HEARING</p>
+                </div>
+                <form class="court-form" id="court-form">
+                    <label for="court-scenario" class="field-label">DESCRIBE THE CASE SCENARIO</label>
+                    <textarea id="court-scenario" maxlength="3000" placeholder="State the facts as they are known: the allegation and sections, whether the accused has a prior record, how long they have been in custody, the stage of investigation, the status of any co-accused..."></textarea>
+                    <div class="court-actions">
+                        <button class="button button-primary" type="submit" id="court-submit">Convene courtroom</button>
+                        <button class="button button-secondary" type="button" id="court-sample">Use a sample scenario</button>
+                    </div>
+                    <p class="court-hint">Only facts you state are treated as confirmed. Anything left out is shown as missing information, never assumed. A run takes about a minute.</p>
+                    <div class="court-agents">
+                        <div><b>Defence Agent</b>Researches judgments where bail was granted and builds arguments supporting bail.</div>
+                        <div><b>Prosecution Agent</b>Independently researches judgments where bail was rejected, argues against bail and rebuts the defence.</div>
+                        <div><b>Neutral Review Agent</b>Checks every citation and passage against the dataset, classifies each argument and summarises. It never decides bail.</div>
+                    </div>
+                </form>
+                <div id="court-body" aria-live="polite"></div>
             </section>
 
             <aside class="disclaimer" id="disclaimer" aria-label="Legal disclaimer">
@@ -1251,14 +1818,58 @@
                 </div>
             </aside>
         </main>
-
-        <footer class="site-footer">
-            <a class="footer-brand" href="#top">PrecedentFinder</a>
-            <p>PrecedentFinder is an AI-assisted legal research tool. It does not provide legal advice or predict
-                judicial outcomes.</p>
-            <span class="footer-edition">INDIA · RESEARCH EDITION</span>
-        </footer>
     </div>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-grid">
+            <div class="footer-brand-block">
+                <a class="footer-logo-wrap" href="#top" aria-label="PrecedentFinder — Indian Bail Research">
+                    <img src="/logo.png" alt="PrecedentFinder — Indian Bail Research" />
+                </a>
+                <p class="footer-desc">Clarity in precedent. Confidence in research.</p>
+            </div>
+
+            <div>
+                <h3 class="footer-col-title">Quick Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#story-teller" class="footer-nav-story">Story Teller</a></li>
+                    <li><a href="#search" class="footer-nav-search">Case Search</a></li>
+                    <li><a href="#courtroom" class="footer-nav-courtroom">Virtual Courtroom</a></li>
+                    <li><button type="button" class="footer-nav-disclaimer">Research Disclaimer</button></li>
+                    <li><button type="button" class="footer-nav-edit">Edit Query</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-col-title">About &amp; Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#top">About PrecedentFinder</a></li>
+                    <li><a href="#search" class="footer-nav-search">How It Works</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="footer-disclaimer">PrecedentFinder is an AI-assisted legal research tool. Its results are intended for research and informational purposes only and do not constitute legal advice. Always verify the original judgments and applicable law.</p>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 PrecedentFinder. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <div class="disclaimer-modal-backdrop" id="disclaimer-modal" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title">
+        <div class="disclaimer-modal">
+            <button type="button" class="disclaimer-modal-close" id="disclaimer-modal-close" aria-label="Close disclaimer">&times;</button>
+            <p class="disclaimer-label" id="disclaimer-modal-title">A NOTE ON USE</p>
+            <p style="margin:10px 0 0;line-height:1.6;font-size:14px;">These judgments are provided only for legal research and informational purposes. Similarity with past judgments does not predict or guarantee the outcome of any new case. Please consult a qualified legal professional for legal advice.</p>
+        </div>
+    </div>
+    </div>
+
+    <script type="importmap">
+        { "imports": { "three": "/assets/three/three.module.min.js", "three/addons/": "/assets/three/addons/" } }
+    </script>
+    <script type="module" src="/assets/intro3d.js?v=court14"></script>
+
     <script>
         const form = document.querySelector("#search-form");
         const queryField = document.querySelector("#query");
@@ -1266,6 +1877,61 @@
         const cardList = document.querySelector("#card-list");
         const emptyState = document.querySelector("#empty-state");
         const resultsSection = document.querySelector("#results");
+        const resultsMessage = document.querySelector("#results-message");
+        const agentPanel = document.querySelector("#agent-panel");
+        const compareSection = document.querySelector("#compare");
+        const compareBody = document.querySelector("#compare-body");
+        const compareQueryDisplay = document.querySelector("#compare-query-display");
+        const submitButton = document.querySelector("#submit-button");
+        let researchMode = "search";
+
+        function setMode(mode) {
+            researchMode = mode === "compare" ? "compare" : "search";
+            document.querySelectorAll(".mode-option").forEach((btn) => {
+                const active = btn.dataset.mode === researchMode;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-checked", String(active));
+            });
+            if (submitButton) submitButton.textContent = researchMode === "compare" ? "Compare" : "Search";
+        }
+        document.querySelectorAll(".mode-option").forEach((btn) => {
+            btn.addEventListener("click", () => setMode(btn.dataset.mode));
+        });
+
+        function agentPanelMarkup(agent, title = "How the search agent worked") {
+            if (!agent || !agent.trace) return "";
+            const q = agent.quality || {};
+            const steps = agent.trace.map((t) => {
+                const ok = t.verdict.startsWith("sufficient");
+                const filters = Object.entries(t.filters || {}).map(([k, v]) => `<span>${escapeHtml(k)}: ${escapeHtml(v)}</span>`).join("");
+                const qa = t.quality || {};
+                const issues = (qa.issues || []).length ? `<p class="step-issues">${escapeHtml(qa.issues.join("; "))}</p>` : "";
+                return `
+          <li class="agent-step ${ok ? "is-sufficient" : ""}">
+            <span class="step-no">${t.step}</span>
+            <div>
+              <div class="step-head"><strong>${escapeHtml(t.action)}</strong><span class="verdict ${ok ? "ok" : ""}">${escapeHtml(t.verdict)}</span></div>
+              <p class="step-why">${escapeHtml(t.rationale)}</p>
+              <div class="step-meta">
+                <span>Quality score ${qa.score ?? 0}/100</span>
+                <span>Avg similarity ${qa.meanSimilarity ?? 0}%</span>
+                ${qa.categoryMatch !== null && qa.categoryMatch !== undefined ? `<span>Category match ${qa.categoryMatch}%</span>` : ""}
+                <span>${t.found} candidates</span>
+                ${filters || "<span>No metadata filters</span>"}
+              </div>
+              ${t.step > 1 ? `<div class="step-query">${escapeHtml(t.query)}</div>` : ""}
+              ${issues}
+            </div>
+          </li>`;
+            }).join("");
+            const relaxed = (agent.relaxedFilters || []).length ? ` · relaxed <b>${escapeHtml(agent.relaxedFilters.join(", "))}</b>` : "";
+            return `
+        <summary>
+          <span class="agent-title">${escapeHtml(title)}</span>
+          <span class="agent-stat"><b>${agent.iterations}</b> search${agent.iterations === 1 ? "" : "es"} · final quality <b>${q.score ?? 0}/100</b>${relaxed}</span>
+        </summary>
+        <ol class="agent-steps">${steps}</ol>`;
+        }
 
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, (char) => ({
@@ -1293,6 +1959,7 @@
         <span class="badge ${outcomeClass}"><b>Outcome</b> · ${escapeHtml(record.outcome)}</span>
         <span class="badge"><b>Sections</b> · ${escapeHtml(record.sections)}</span>
       </div>
+      ${(record.unmetFilters || []).length ? `<p class="unmet-note">⚠ Differs from your query on: ${escapeHtml(record.unmetFilters.join(", "))}</p>` : ""}
       <div class="case-bottom">
         <p class="match-copy"><strong>Why this case matches</strong>${escapeHtml(record.match)}</p>
         <span class="source-note">${sourceText}</span>
@@ -1300,8 +1967,15 @@
     </article>`;
         }
 
-        function showResults(query, matches, message = "", shouldScroll = true) {
+        function showResults(query, matches, message = "", shouldScroll = true, agent = null) {
+            compareSection.hidden = true;
+            resultsSection.hidden = false;
             queryDisplay.textContent = query;
+            const notice = matches.length && message && message !== "OK" ? message : "";
+            resultsMessage.textContent = notice;
+            resultsMessage.hidden = !notice;
+            agentPanel.innerHTML = agentPanelMarkup(agent);
+            agentPanel.hidden = !agent;
             cardList.innerHTML = matches.map(cardMarkup).join("");
             cardList.hidden = matches.length === 0;
             emptyState.hidden = matches.length !== 0;
@@ -1312,7 +1986,7 @@
             if (shouldScroll) resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
-        async function runSearch(rawQuery) {
+        async function runSearch(rawQuery, shouldScroll = true) {
             const query = rawQuery.trim();
             if (!query) {
                 queryField.focus();
@@ -1327,18 +2001,220 @@
                 });
                 const data = await res.json();
                 if (!data.allowed) {
-                    showResults(query, [], data.message || "Query blocked by guardrails.");
+                    showResults(query, [], data.message || "Query blocked by guardrails.", shouldScroll);
                     return;
                 }
-                showResults(query, data.cases || [], data.message || "");
+                showResults(query, data.cases || [], data.message || "", shouldScroll, data.agent || null);
             } catch (err) {
-                showResults(query, [], "Unable to reach the PrecedentFinder server. Please try again.");
+                showResults(query, [], "Unable to reach the PrecedentFinder server. Please try again.", shouldScroll);
             }
         }
 
+        function miniCardMarkup(c) {
+            const chips = (c.factors || []).map((f) => `<span class="factor-chip">${escapeHtml(f)}</span>`).join("");
+            return `
+      <article class="mini-card">
+        <div class="mini-top"><span><span class="case-label">${escapeHtml(c.label)}</span>CASE #${escapeHtml(c.id)}</span><span>${c.score.toFixed(1)}% match</span></div>
+        <h4>${escapeHtml(c.title)}</h4>
+        <p class="mini-meta">${escapeHtml(c.court)} · ${escapeHtml(c.bailType)} · ${escapeHtml(c.crime)} · Prior record: ${escapeHtml(c.prior)}<br>Sections: ${escapeHtml(c.sections)}</p>
+        ${chips ? `<div class="factor-chips">${chips}</div>` : ""}
+        <p class="mini-reason"><b>Court's reasoning</b>${escapeHtml(c.reasoning)}</p>
+      </article>`;
+        }
+
+        function citeMarkup(text) {
+            return escapeHtml(text).replace(/\[([GR])(\d)\]/g, (m, side, n) => `<span class="case-label ${side === "G" ? "g" : "r"}">${side}${n}</span>`);
+        }
+
+        function listBox(title, items, cls = "") {
+            if (!items || !items.length) return "";
+            return `<div class="analysis-box ${cls}"><h4>${escapeHtml(title)}</h4><ul>${items.map((i) => `<li>${citeMarkup(i)}</li>`).join("")}</ul></div>`;
+        }
+
+        function compareMarkup(data) {
+            const a = data.analysis || {};
+            const labels = (arr) => arr.map((l) => `<span class="case-label ${l[0] === "G" ? "g" : "r"}">${escapeHtml(l)}</span>`).join(" ");
+            const reasoningRows = ["grantedOnly", "rejectedOnly", "both"].flatMap((k) => (data.reasoning?.[k] || []).map((it) => `
+          <tr><td>${escapeHtml(it.factor)}</td><td>${labels(it.granted) || "—"}</td><td>${labels(it.rejected) || "—"}</td></tr>`)).join("");
+            const factualRows = (data.factual || []).map((r) => `
+          <tr><td>${escapeHtml(r.attribute)}</td><td>${escapeHtml(r.granted)}</td><td>${escapeHtml(r.rejected)}</td><td><span class="rel ${r.relation}">${escapeHtml(r.relation)}</span></td></tr>`).join("");
+            const pair = data.closestPair;
+            const agentNote = ["granted", "rejected"].map((k) => {
+                const ag = data.agent?.[k];
+                return ag ? `${k}: ${ag.iterations} search${ag.iterations === 1 ? "" : "es"}, quality ${ag.quality.score}/100${ag.relaxedFilters.length ? `, relaxed ${ag.relaxedFilters.join(", ")}` : ""}` : "";
+            }).join(" · ");
+            return `
+      ${a.takeaway ? `<div class="analysis-box wide"><h4>Key observation</h4><p>${citeMarkup(a.takeaway)}</p></div>` : ""}
+      <div class="analysis-grid">
+        ${listBox("Factual similarities", a.factualSimilarities)}
+        ${listBox("Key differences", a.keyDifferences)}
+        ${listBox("Why bail was granted", a.grantedReasoning, "granted-box")}
+        ${listBox("Why bail was rejected", a.rejectedReasoning, "rejected-box")}
+        ${pair ? `<div class="analysis-box wide"><h4>Closest contrasting pair</h4>
+          <p>${labels([pair.granted])} vs ${labels([pair.rejected])} · facts ${pair.factSimilarity}% similar${pair.sharedSections.length ? ` · shared sections ${escapeHtml(pair.sharedSections.join(", "))}` : ""}</p>
+          ${a.pairAnalysis ? `<p style="margin-top:6px">${citeMarkup(a.pairAnalysis)}</p>` : ""}</div>` : ""}
+      </div>
+      <div class="compare-columns">
+        <div class="compare-col granted"><h3>Bail granted <small>${(data.granted || []).length} closest judgments</small></h3>${(data.granted || []).map(miniCardMarkup).join("")}</div>
+        <div class="compare-col rejected"><h3>Bail rejected <small>${(data.rejected || []).length} closest judgments</small></h3>${(data.rejected || []).map(miniCardMarkup).join("")}</div>
+      </div>
+      <div class="analysis-grid">
+        <div class="analysis-box wide"><h4>Judicial reasoning factors</h4>
+          <table class="compare-table"><thead><tr><th>Factor</th><th>Granted</th><th>Rejected</th></tr></thead><tbody>${reasoningRows}</tbody></table>
+          <p class="analysis-source">Factors are detected in each judgment's recorded reasoning.</p></div>
+        <div class="analysis-box wide"><h4>Facts side by side</h4>
+          <table class="compare-table"><thead><tr><th>Attribute</th><th>Granted</th><th>Rejected</th><th></th></tr></thead><tbody>${factualRows}</tbody></table></div>
+      </div>
+      <p class="compare-note">${escapeHtml(data.note || "")} Analysis written by ${a.generatedBy === "llm" ? "the language model from the cited judgments only" : "rule-based comparison of the dataset records"}. Search agent: ${escapeHtml(agentNote)}.</p>`;
+        }
+
+        async function runCompare(rawQuery, shouldScroll = true) {
+            const query = rawQuery.trim();
+            if (!query) { queryField.focus(); return; }
+            resultsSection.hidden = true;
+            compareSection.hidden = false;
+            compareQueryDisplay.textContent = query;
+            compareBody.innerHTML = `<div class="loading-line">Searching granted and rejected judgments and comparing their reasoning…</div>`;
+            if (shouldScroll) compareSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            try {
+                const res = await fetch("/api/compare", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query })
+                });
+                const data = await res.json();
+                if (!data.allowed) {
+                    compareBody.innerHTML = `<div class="loading-line">${escapeHtml(data.message || "Query blocked by guardrails.")}</div>`;
+                    return;
+                }
+                if (!(data.granted || []).length || !(data.rejected || []).length) {
+                    compareBody.innerHTML = `<div class="loading-line">${escapeHtml(data.message || "Not enough judgments to compare.")}</div>`;
+                    return;
+                }
+                compareBody.innerHTML = compareMarkup(data);
+            } catch (err) {
+                compareBody.innerHTML = `<div class="loading-line">Unable to reach the PrecedentFinder server. Please try again.</div>`;
+            }
+        }
+
+        // ---------------- AI Virtual Courtroom ----------------
+        const courtForm = document.querySelector("#court-form");
+        const courtScenario = document.querySelector("#court-scenario");
+        const courtBody = document.querySelector("#court-body");
+        const courtSubmit = document.querySelector("#court-submit");
+        const SAMPLE_SCENARIO = "The accused, a 24-year-old delivery driver, was arrested after police recovered 22 kg of ganja from the vehicle he was driving. He says he did not know about the packages. He has no previous criminal record and has been in judicial custody for 14 months. The chargesheet has been filed. A co-accused who owned the vehicle was granted bail. He is applying for regular bail.";
+        const STATUS_CLASS = { "Directly supported": "status-direct", "Partially supported": "status-partial", "Unsupported": "status-unsupported", "Insufficient evidence": "status-insufficient" };
+
+        function statusBadge(status) {
+            return `<span class="status-badge ${STATUS_CLASS[status] || "status-insufficient"}">${escapeHtml(status)}</span>`;
+        }
+
+        function argMarkup(a) {
+            const ev = a.supportingJudgment;
+            const v = a.verification || { checks: [], issues: [] };
+            const list = (items) => items && items.length ? `<ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "<ul><li>None identified</li></ul>";
+            const source = ev ? `
+          <div class="arg-source">
+            <span class="src-title">${escapeHtml(ev.title)}</span> · ${escapeHtml(ev.court)} · ${escapeHtml(ev.year)} · bail ${escapeHtml(ev.outcome)}
+            <blockquote>“${escapeHtml(ev.passage)}”</blockquote>
+            <span class="cite">${escapeHtml(ev.citation)} · ${ev.similarity}% similar${a.reviewerAddedEvidence ? " · added by the Neutral Review Agent" : ""}</span>
+          </div>` : `<div class="arg-source">No supporting judgment was retrieved from the dataset.</div>`;
+            return `
+        <article class="arg-card">
+          <div class="arg-head"><h4>${escapeHtml(a.title)}</h4>${statusBadge(a.status)}</div>
+          <p class="basis-line"><b>Factual basis:</b> ${escapeHtml(a.factualBasis)}${a.scenarioQuote ? ` · “${escapeHtml(a.scenarioQuote)}”` : ""}</p>
+          <p class="arg-expl">${escapeHtml(a.explanation)}</p>
+          ${source}
+          <div class="simdiff"><div><b>Factual similarities</b>${list(a.factualSimilarities)}</div><div><b>Factual differences</b>${list(a.factualDifferences)}</div></div>
+          <details class="checks"><summary>Evidence verification: ${escapeHtml(a.status)}</summary>
+            <ul>${v.checks.map((c) => `<li><span class="${c.passed ? "ok" : "no"}">${c.passed ? "✓" : "✗"}</span> ${escapeHtml(c.check)}: ${escapeHtml(c.detail)}</li>`).join("")}</ul>
+            ${v.issues.length ? `<div class="issues">${v.issues.map(escapeHtml).join("<br>")}</div>` : ""}
+          </details>
+        </article>`;
+        }
+
+        function queriesMarkup(queries) {
+            return `<details class="queries-box"><summary>${queries.length} retrieval queries generated</summary><ol>${queries.map((q) =>
+                `<li><b>${escapeHtml(q.purpose)}</b>: ${escapeHtml(q.query.slice(0, 220))}${q.query.length > 220 ? "…" : ""} <span style="color:var(--muted)">(${q.iterations} search${q.iterations === 1 ? "" : "es"}, ${q.results.length} results)</span></li>`).join("")}</ol></details>`;
+        }
+
+        function notArguedMarkup(items) {
+            return items && items.length ? `<ul class="not-argued">${items.map((i) => `<li>${escapeHtml(i.factor)}: ${escapeHtml(i.reason)}</li>`).join("")}</ul>` : "";
+        }
+
+        function courtMarkup(data) {
+            const facts = data.scenario.facts || [];
+            const cls = { "Confirmed fact": "confirmed", "Contradicted by the facts": "contradicted", "Conflicting facts": "conflicting" };
+            const stated = facts.filter((f) => f.basis !== "Missing information");
+            const r = data.review;
+            const box = (title, items, render) => `<div class="analysis-box"><h4>${escapeHtml(title)}</h4>${items.length ? `<ul>${items.map(render).join("")}</ul>` : "<p>None.</p>"}</div>`;
+            return `
+      <div class="analysis-box facts-panel"><h4>What the scenario establishes</h4>
+        <div class="fact-row">${stated.map((f) => `<span class="fact-chip ${cls[f.basis] || ""}" title="${escapeHtml(f.quote)}">${escapeHtml(f.title)}: ${escapeHtml(f.basis.toLowerCase())}</span>`).join("") || "<span class='fact-chip'>No argument-relevant facts detected</span>"}</div>
+        <p class="analysis-source">Detected: ${escapeHtml((data.scenario.categories || []).join(", ") || "no crime category")} · bail type ${escapeHtml(data.scenario.bailType)}${(data.scenario.sections || []).length ? " · sections " + escapeHtml(data.scenario.sections.join(", ").toUpperCase()) : ""}</p>
+      </div>
+      <div class="court-columns">
+        <div class="court-col defence"><h3>Defence <small>arguments supporting bail</small></h3>
+          ${queriesMarkup(data.defence.queries)}
+          ${data.defence.arguments.map(argMarkup).join("") || "<p>No defence arguments could be grounded in the facts.</p>"}
+          ${notArguedMarkup(data.defence.notArgued)}
+        </div>
+        <div class="court-col prosecution"><h3>Prosecution <small>arguments opposing bail</small></h3>
+          ${queriesMarkup(data.prosecution.queries)}
+          ${data.prosecution.arguments.map(argMarkup).join("") || "<p>No prosecution arguments could be grounded in the facts.</p>"}
+          ${data.prosecution.rebuttals.length ? `<h4 class="sub">Rebuttals to the defence</h4>${data.prosecution.rebuttals.map(argMarkup).join("")}` : ""}
+          ${notArguedMarkup(data.prosecution.notArgued)}
+        </div>
+      </div>
+      <div class="review-panel">
+        <h3>Neutral review</h3>
+        <p class="review-role">${escapeHtml(r.role)}</p>
+        <p class="review-summary">${escapeHtml(r.summary.text)}</p>
+        <div class="status-counts">${Object.entries(r.statusCounts).map(([k, n]) => `<span class="${STATUS_CLASS[k]}">${escapeHtml(k)}: <b>${n}</b></span>`).join("")}</div>
+        <div class="review-grid">
+          ${box("Missing information", r.missingInformation, (m) => `<li>${escapeHtml(m.question)}</li>`)}
+          ${box("Contradictions and inconsistencies", r.contradictions, (c) => `<li>${escapeHtml(c)}</li>`)}
+          ${box("Additional retrieval requested", r.additionalRetrievals, (x) => `<li><b>${escapeHtml(x.argument)}</b>: ${escapeHtml(x.result)} (${x.searched} judgments searched)</li>`)}
+          ${box("Factual comparison with precedents", [
+                ...r.factComparison.defencePrecedents.differences.map((d) => "Defence precedents differ: " + d),
+                ...r.factComparison.prosecutionPrecedents.differences.map((d) => "Prosecution precedents differ: " + d),
+                ...r.factComparison.defencePrecedents.similarities.map((d) => "Defence precedents match: " + d),
+                ...r.factComparison.prosecutionPrecedents.similarities.map((d) => "Prosecution precedents match: " + d)].slice(0, 10), (x) => `<li>${escapeHtml(x)}</li>`)}
+          <div class="analysis-box wide"><h4>Citation verification</h4>
+            <table class="compare-table"><thead><tr><th>Argument</th><th>Side</th><th>Case</th><th>Citation</th><th>Passage</th><th>Status</th></tr></thead><tbody>
+            ${r.citationChecks.map((c) => `<tr><td>${escapeHtml(c.argument)}</td><td>${escapeHtml(c.side)}</td><td>${c.caseId ? "#" + escapeHtml(c.caseId) : "—"}</td><td>${c.caseId ? (c.citationVerified ? "✓ verified" : "✗ not found") : "—"}</td><td>${c.caseId ? (c.passageVerified ? "✓ verbatim" : "✗ not found") : "—"}</td><td>${statusBadge(c.status)}</td></tr>`).join("")}
+            </tbody></table></div>
+        </div>
+        <p class="compare-note">Summary written by ${escapeHtml(r.summary.generatedBy)}. Statuses come from source checks (citation exists, passage is verbatim and states the point, outcome and facts comparable, factual premise stated in the scenario), not from model confidence.</p>
+      </div>`;
+        }
+
+        async function runCourtroom() {
+            const scenario = courtScenario.value.trim();
+            if (scenario.length < 40) { courtScenario.focus(); courtBody.innerHTML = `<div class="loading-line" style="margin-top:14px">Please describe the scenario in a few sentences.</div>`; return; }
+            courtSubmit.disabled = true;
+            courtBody.innerHTML = `<div class="loading-line" style="margin-top:14px">The Defence and Prosecution agents are researching precedents; the Neutral Review Agent will then verify every citation. This takes about a minute…</div>`;
+            try {
+                const res = await fetch("/api/courtroom", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scenario }) });
+                const data = await res.json();
+                courtBody.innerHTML = data.allowed ? courtMarkup(data) : `<div class="loading-line" style="margin-top:14px">${escapeHtml(data.message || "Scenario blocked by guardrails.")}</div>`;
+            } catch (err) {
+                courtBody.innerHTML = `<div class="loading-line" style="margin-top:14px">Unable to reach the PrecedentFinder server. Please try again.</div>`;
+            } finally {
+                courtSubmit.disabled = false;
+            }
+        }
+
+        courtForm.addEventListener("submit", (e) => { e.preventDefault(); runCourtroom(); });
+        document.querySelector("#court-sample").addEventListener("click", () => { courtScenario.value = SAMPLE_SCENARIO; courtScenario.focus(); });
+        document.querySelectorAll('#courtroom-link, .footer-nav-courtroom').forEach((el) => {
+            el.addEventListener("click", (e) => { e.preventDefault(); document.querySelector("#courtroom")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        });
+
         form.addEventListener("submit", (event) => {
             event.preventDefault();
-            runSearch(queryField.value);
+            if (researchMode === "compare") runCompare(queryField.value);
+            else runSearch(queryField.value);
         });
 
         const charCount = document.querySelector("#character-count");
@@ -1360,12 +2236,82 @@
             });
         }
 
+
+        // ---------------- 3D touches ----------------
+        document.querySelectorAll("[data-enter]").forEach((btn) => btn.addEventListener("click", () => {
+            document.querySelector("#main-site")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }));
+
+        // Sections rise into place in 3D as they scroll into view.
+        const revealTargets = document.querySelectorAll(".intro, .search-panel, .courtroom-section, .disclaimer");
+        revealTargets.forEach((el) => el.classList.add("reveal-3d"));
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); revealObserver.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        revealTargets.forEach((el) => revealObserver.observe(el));
+
+        // Cards tilt toward the pointer.
+        const TILT = ".judgment-card, .mini-card, .arg-card, .mode-option, .analysis-box, .prompt-chip";
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(pointer: fine)").matches) {
+            document.addEventListener("pointermove", (e) => {
+                const card = e.target.closest?.(TILT);
+                document.querySelectorAll(".tilt-3d.is-tilting").forEach((c) => {
+                    if (c !== card) { c.classList.remove("is-tilting"); c.style.transform = ""; }
+                });
+                if (!card) return;
+                card.classList.add("tilt-3d", "is-tilting");
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                const k = card.classList.contains("prompt-chip") ? 8 : 5;
+                card.style.transform = `perspective(900px) rotateX(${(-y * k).toFixed(2)}deg) rotateY(${(x * k).toFixed(2)}deg) translateZ(6px)`;
+            }, { passive: true });
+        }
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // "Story Teller" replays the 3D intro from the top
+        document.querySelectorAll('a[href="#story-teller"]').forEach((link) => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "instant" });
+            });
+        });
+
+        const caseSearchLink = document.querySelector('.header-nav a[href="#search"]');
+        if (caseSearchLink) {
+            caseSearchLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.querySelector("#search")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        }
+
+        const disclaimerLink = document.querySelector('.header-nav a[href="#disclaimer"]');
+        const disclaimerModal = document.querySelector("#disclaimer-modal");
+        const disclaimerClose = document.querySelector("#disclaimer-modal-close");
+        if (disclaimerLink && disclaimerModal) {
+            const closeDisclaimer = () => disclaimerModal.classList.remove("is-open");
+            disclaimerLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                disclaimerModal.classList.add("is-open");
+                disclaimerClose?.focus();
+            });
+            disclaimerClose?.addEventListener("click", closeDisclaimer);
+            disclaimerModal.addEventListener("click", (e) => {
+                if (e.target === disclaimerModal) closeDisclaimer();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && disclaimerModal.classList.contains("is-open")) {
+                    closeDisclaimer();
+                }
+            });
+        }
+
         document.querySelectorAll(".prompt-chip").forEach((chip) => {
             chip.addEventListener("click", () => {
                 const prompt = chip.dataset.prompt || "";
                 queryField.value = prompt;
                 updateCharCount();
-                runSearch(prompt);
+                setMode(chip.dataset.mode === "compare" ? "compare" : "search");
+                if (researchMode === "compare") runCompare(prompt);
+                else runSearch(prompt);
             });
         });
 
@@ -1374,6 +2320,37 @@
             updateCharCount();
             queryField.focus();
         });
+
+        document.querySelectorAll('.footer-nav-story').forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "instant" });
+                window.location.reload();
+            });
+        });
+
+        document.querySelectorAll('.footer-nav-search').forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.querySelector("#search")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        const footerDisclaimerBtn = document.querySelector(".footer-nav-disclaimer");
+        if (footerDisclaimerBtn && disclaimerModal) {
+            footerDisclaimerBtn.addEventListener("click", () => {
+                disclaimerModal.classList.add("is-open");
+                disclaimerClose?.focus();
+            });
+        }
+
+        const footerEditBtn = document.querySelector(".footer-nav-edit");
+        if (footerEditBtn && queryField) {
+            footerEditBtn.addEventListener("click", () => {
+                document.querySelector("#search")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                queryField.focus();
+            });
+        }
 
         // Sticky navbar scroll transition
         const siteHeader = document.querySelector(".site-header");
@@ -1384,7 +2361,7 @@
         }, { passive: true });
 
         // Load live verified results for the default example query.
-        runSearch("Anticipatory bail in a dowry harassment case where the accused has no previous criminal record");
+        runSearch("Anticipatory bail in a dowry harassment case where the accused has no previous criminal record", false);
 
     </script>
 

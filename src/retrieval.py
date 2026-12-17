@@ -20,7 +20,7 @@ def _resolve_path(rel_path: str) -> str:
 CHROMA_DIR = _resolve_path(os.path.join("data", "chroma"))
 COLLECTION_NAME = "bail_judgments"
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
-FASTEMBED_CACHE = os.path.join("data", "fastembed_cache")
+FASTEMBED_CACHE = _resolve_path(os.path.join("data", "fastembed_cache"))
 CLEANED_CSV = _resolve_path(os.path.join("data", "processed", "indian_bail_judgments_cleaned.csv"))
 
 
@@ -54,10 +54,10 @@ def extract_filters(query: str) -> dict[str, Any]:
 def build_where_clause(filters: dict[str, Any]) -> dict[str, Any] | None:
     if not filters:
         return None
-    if len(filters) == 1:
-        k, v = next(iter(filters.items()))
-        return {k: v}
-    return {"$and": [{k: v} for k, v in filters.items()]}
+    clauses = [{k: {"$in": list(v)}} if isinstance(v, (list, tuple, set)) else {k: v} for k, v in filters.items()]
+    if len(clauses) == 1:
+        return clauses[0]
+    return {"$and": clauses}
 
 
 class BailRetriever:
@@ -68,8 +68,17 @@ class BailRetriever:
         self.df = pd.read_csv(CLEANED_CSV, dtype=str, keep_default_na=False).set_index("case_id")
 
     def search(self, query: str, top_k: int = 3, min_similarity: float = 0.45) -> list[dict[str, Any]]:
-        filters = extract_filters(query)
-        where = build_where_clause(filters)
+        return self.search_with_filters(query, extract_filters(query), top_k=top_k, min_similarity=min_similarity)
+
+    def search_with_filters(
+        self,
+        query: str,
+        filters: dict[str, Any] | None,
+        top_k: int = 3,
+        min_similarity: float = 0.45,
+    ) -> list[dict[str, Any]]:
+        """Vector search with explicit metadata filters (used by the agentic retriever)."""
+        where = build_where_clause(filters or {})
         q_vec = next(self.embedder.embed([query])).tolist()
 
         results = self.collection.query(
